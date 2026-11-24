@@ -1,6 +1,14 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("public contact links use the displayed email", async ({ page }) => {
+  await page.goto("/");
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: "email us" })).toHaveAttribute("href", "mailto:tristan@monettic.com");
+  await expect(contact.getByRole("link", { name: /tristan@monettic\.com/ })).toHaveAttribute("href", "mailto:tristan@monettic.com");
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "tristan@monettic.com" })).toHaveAttribute("href", "mailto:tristan@monettic.com");
+});
+
 test("portfolio filtering and keyboard-accessible project details", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: /See the portfolio/ }).click();
@@ -63,7 +71,7 @@ test("journal and privacy routes work", async ({ page }) => {
   await expect(page).toHaveTitle(/Good websites.*monettic/);
   await page.getByRole("contentinfo").getByRole("link", { name: "privacy policy", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacy policy.");
-  await expect(page.locator(".article-body").getByRole("link", { name: "eliseeweb@gmail.com" })).toHaveAttribute("href", "mailto:eliseeweb@gmail.com");
+  await expect(page.locator(".article-body").getByRole("link", { name: "tristan@monettic.com" })).toHaveAttribute("href", "mailto:tristan@monettic.com");
 });
 
 test("work and privacy pages are accessible on mobile and linked from the menu and form", async ({ page }) => {

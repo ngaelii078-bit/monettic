@@ -21,10 +21,10 @@ export function pageMetadata(title: string, description: string, path: string, t
 
 export const organizationSchema = {
   "@type": "Organization", "@id": organizationId, name: agency.name,
-  url: absoluteUrl(), description: agency.description, email: agency.email,
+  url: absoluteUrl(), description: agency.description, email: agency.displayEmail,
   logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 },
   areaServed: { "@type": "Country", name: "South Africa" },
-  contactPoint: { "@type": "ContactPoint", email: agency.email, contactType: "project enquiries", availableLanguage: "English" },
+  contactPoint: { "@type": "ContactPoint", email: agency.displayEmail, contactType: "project enquiries", availableLanguage: "English" },
 };
 
 export function breadcrumbSchema(items: { name: string; path: string }[]) {

@@ -59,7 +59,7 @@ function Footer() {
       </div>
       <nav className="mx-footer-col" aria-label="monettic"><span>monettic</span><Link href="/">home</Link><Link href="/#partners">clients</Link><Link href="/services/">services</Link><Link href="/work/">work</Link></nav>
       <nav className="mx-footer-col" aria-label="Reading"><span>reading</span>{articles.map(article => <Link key={article.slug} href={`/journal/${article.slug}/`}>{article.title.replace(/\.$/, "").toLowerCase()}</Link>)}</nav>
-      <nav className="mx-footer-col" aria-label="Contact and legal"><span>contact</span><a href={`mailto:${agency.email}`}>{agency.email}</a><Link href="/privacy/">privacy policy</Link><a href="#top">back to top</a></nav>
+      <nav className="mx-footer-col" aria-label="Contact and legal"><span>contact</span><a href={`mailto:${agency.displayEmail}`}>{agency.displayEmail}</a><Link href="/privacy/">privacy policy</Link><a href="#top">back to top</a></nav>
     </div>
     <div className="mx-footer-bottom"><span>© {new Date().getFullYear()} monettic · South Africa</span><span>Outreach · content · sales systems</span></div>
   </div></footer>;

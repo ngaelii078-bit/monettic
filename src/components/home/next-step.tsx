@@ -14,9 +14,9 @@ export function NextStep() {
       <p>One call. We look at your market and your offer, and tell you straight whether outreach will work for you.</p>
       <div className="mx-actions" data-route-end>
         <ProjectButton className="mx-btn mx-btn-light" arrow={false}>book a call <Arrow width="16" height="16" /></ProjectButton>
-        <a className="mx-btn mx-btn-ghost" href={`mailto:${agency.email}`}>email us</a>
+        <a className="mx-btn mx-btn-ghost" href={`mailto:${agency.displayEmail}`}>email us</a>
       </div>
-      <a className="mx-next-mail" href={`mailto:${agency.email}`}>Or write to {agency.email} <Arrow diagonal width="12" height="12" /></a>
+      <a className="mx-next-mail" href={`mailto:${agency.displayEmail}`}>Or write to {agency.displayEmail} <Arrow diagonal width="12" height="12" /></a>
     </div>
   </section>;
 }

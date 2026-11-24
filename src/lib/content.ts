@@ -1,6 +1,7 @@
 export const agency = {
   name: "monettic",
   email: "eliseeweb@gmail.com",
+  displayEmail: "tristan@monettic.com",
   description: "monettic helps businesses win more clients through outreach, content strategy and sales systems, with a personalised sales dashboard and CRM.",
 };
 
