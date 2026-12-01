@@ -12,7 +12,7 @@ const LOGO_AREA = 8000;
 const MAX_WIDTH = 200;
 const MAX_HEIGHT = 76;
 // Optical corrections: solid badges read larger, detailed emblems read smaller.
-const opticalScale: Record<string, number> = { "dcb-spares": 0.82, "thunder-brothers": 1.14, "ctcpm-datawarehouse": 1.14, "fedpump": 0.95 };
+const opticalScale: Record<string, number> = { "dcb-spares": 0.82, "thunder-brothers": 1.14, "fedpump": 0.95 };
 
 type Partner = { id: string; name: string; project?: Project };
 const priorityPartners: Partner[] = [

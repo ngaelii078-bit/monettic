@@ -11,7 +11,7 @@ import { Eyebrow, Marquee } from "./primitives";
 const LOGO_AREA = 5200;
 const MAX_W = 168;
 const MAX_H = 52;
-const optical: Record<string, number> = { "dcb-spares": 0.84, "thunder-brothers": 1.12, "ctcpm-datawarehouse": 1.1, fedpump: 0.92 };
+const optical: Record<string, number> = { "dcb-spares": 0.84, "thunder-brothers": 1.12, fedpump: 0.92 };
 function logoSize(project: Project) {
   const ratio = project.logo.width / project.logo.height;
   let w = Math.sqrt(LOGO_AREA * ratio) * (optical[project.id] ?? 1);

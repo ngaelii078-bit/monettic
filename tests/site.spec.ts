@@ -28,11 +28,11 @@ test("portfolio filtering and keyboard-accessible project details", async ({ pag
   await expect(page.locator(".project-card")).toHaveCount(2);
   await expect(page.getByRole("button", { name: "View Lens Photo Studio project" })).toBeVisible();
   await page.getByRole("button", { name: /All work/ }).click();
-  await expect(page.locator(".work-count")).toHaveText("09 PROJECTS");
+  await expect(page.locator(".work-count")).toHaveText("08 PROJECTS");
   const destinations = await page.locator(".project-site-link").evaluateAll(links => links.map(link => ({ href: link.getAttribute("href"), target: link.getAttribute("target"), rel: link.getAttribute("rel") })));
   expect(destinations.map(link => link.href)).toEqual([
     "https://dg-property.co.za/", "https://micrologistics.co.za/", "https://newlifeunited.co.za/", "https://thunderbrothers.co.za/",
-    "https://www.datawarehouse.ctcpm.cd/", "https://lensphotostudio.co.za/", "https://www.dcbspares.co.za/", "https://www.fedpump.com/", "https://www.ngenzeni.co.za/",
+    "https://lensphotostudio.co.za/", "https://www.dcbspares.co.za/", "https://www.fedpump.com/", "https://www.ngenzeni.co.za/",
   ]);
   expect(destinations.every(link => link.target === "_blank" && link.rel?.includes("noopener"))).toBeTruthy();
   await expect(page.locator("#work")).not.toContainText(/Routed|Rage Festival|10-Four|NutriFlow/);
