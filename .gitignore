@@ -9,3 +9,6 @@ playwright-report/
 *.tar.gz
 .env*
 !.env.example
+
+.vercel
+.env*
